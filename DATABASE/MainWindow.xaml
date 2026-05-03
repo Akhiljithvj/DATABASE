@@ -4,33 +4,115 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="ETaskPro UAE — Database Viewer"
-        Height="680" Width="1100"
-        MinHeight="500" MinWidth="750"
+        Title="SQL Database Viewer"
+        Height="720" Width="1200"
+        MinHeight="580" MinWidth="900"
         WindowStartupLocation="CenterScreen"
-        Background="#1A1D2E">
+        Background="#12142B">
 
     <Window.Resources>
-        <!-- ===== COLORS ===== -->
-        <SolidColorBrush x:Key="BgDark"      Color="#1A1D2E"/>
-        <SolidColorBrush x:Key="BgCard"      Color="#242740"/>
-        <SolidColorBrush x:Key="BgInput"     Color="#2E3252"/>
-        <SolidColorBrush x:Key="AccentBlue"  Color="#4F8EF7"/>
-        <SolidColorBrush x:Key="AccentGreen" Color="#43D98C"/>
-        <SolidColorBrush x:Key="AccentRed"   Color="#F74F6A"/>
-        <SolidColorBrush x:Key="TextPrimary" Color="#E8EAF6"/>
-        <SolidColorBrush x:Key="TextMuted"   Color="#8B90B8"/>
-        <SolidColorBrush x:Key="BorderColor" Color="#3A3F6B"/>
 
-        <!-- ===== BUTTON STYLE ===== -->
-        <Style x:Key="PrimaryButton" TargetType="Button">
-            <Setter Property="Background"   Value="#4F8EF7"/>
-            <Setter Property="Foreground"   Value="White"/>
-            <Setter Property="FontSize"     Value="13"/>
-            <Setter Property="FontWeight"   Value="SemiBold"/>
-            <Setter Property="Padding"      Value="22,10"/>
-            <Setter Property="BorderThickness" Value="0"/>
+        <!-- ── Input Label style ── -->
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground"  Value="#7A7FAA"/>
+            <Setter Property="FontSize"    Value="11"/>
+            <Setter Property="FontWeight"  Value="SemiBold"/>
+            <Setter Property="Margin"      Value="0,10,0,4"/>
+        </Style>
+
+        <!-- ── Text input style ── -->
+        <Style x:Key="FieldBox" TargetType="TextBox">
+            <Setter Property="Background"      Value="#1E2142"/>
+            <Setter Property="Foreground"      Value="#E0E3FF"/>
+            <Setter Property="CaretBrush"      Value="#4F8EF7"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="Padding"         Value="10,8"/>
+            <Setter Property="BorderBrush"     Value="#2E3260"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7">
+                            <Grid>
+                                <!-- Placeholder hint -->
+                                <TextBlock x:Name="Placeholder"
+                                           Text="{TemplateBinding Tag}"
+                                           Foreground="#3A3F70"
+                                           FontSize="12"
+                                           Padding="{TemplateBinding Padding}"
+                                           VerticalAlignment="Center"
+                                           IsHitTestVisible="False"
+                                           Visibility="Collapsed"/>
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                              Padding="{TemplateBinding Padding}"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#4F8EF7"/>
+                            </Trigger>
+                            <!-- Show placeholder only when empty and not focused -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="Text" Value=""/>
+                                    <Condition Property="IsFocused" Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── Password box style ── -->
+        <Style x:Key="FieldPwd" TargetType="PasswordBox">
+            <Setter Property="Background"      Value="#1E2142"/>
+            <Setter Property="Foreground"      Value="#E0E3FF"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="Padding"         Value="10,8"/>
+            <Setter Property="BorderBrush"     Value="#2E3260"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Padding="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#4F8EF7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ── Toggle Checkbox ── -->
+        <Style x:Key="ToggleCheck" TargetType="CheckBox">
+            <Setter Property="Foreground"   Value="#B0B5DD"/>
+            <Setter Property="FontSize"     Value="12"/>
+            <Setter Property="Margin"       Value="0,6,0,0"/>
             <Setter Property="Cursor"       Value="Hand"/>
+        </Style>
+
+        <!-- ── Primary Button ── -->
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Background"      Value="#4F8EF7"/>
+            <Setter Property="Foreground"      Value="White"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="FontWeight"      Value="SemiBold"/>
+            <Setter Property="Padding"         Value="0,11"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor"          Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -46,11 +128,11 @@
                                 <Setter TargetName="bd" Property="Background" Value="#6BA3FF"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#3A78E8"/>
+                                <Setter TargetName="bd" Property="Background" Value="#3A70D8"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="bd" Property="Background" Value="#3A3F6B"/>
-                                <Setter Property="Foreground" Value="#6B7094"/>
+                                <Setter TargetName="bd" Property="Background" Value="#2A2E55"/>
+                                <Setter Property="Foreground" Value="#555A80"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -58,82 +140,72 @@
             </Setter>
         </Style>
 
-        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
-            <Setter Property="Background" Value="#F74F6A"/>
+        <!-- ── Execute Button (green) ── -->
+        <Style x:Key="ExecBtn" TargetType="Button" BasedOn="{StaticResource PrimaryBtn}">
+            <Setter Property="Background" Value="#2DBD82"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#FF6B82"/>
+                    <Setter Property="Background" Value="#3DCEA0"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
 
-        <!-- ===== TEXTBOX STYLE ===== -->
-        <Style x:Key="SqlInput" TargetType="TextBox">
-            <Setter Property="Background"        Value="#2E3252"/>
-            <Setter Property="Foreground"        Value="#E8EAF6"/>
-            <Setter Property="CaretBrush"        Value="#4F8EF7"/>
-            <Setter Property="FontFamily"        Value="Consolas"/>
-            <Setter Property="FontSize"          Value="13"/>
-            <Setter Property="Padding"           Value="12,10"/>
-            <Setter Property="BorderBrush"       Value="#3A3F6B"/>
-            <Setter Property="BorderThickness"   Value="1"/>
-            <Setter Property="AcceptsReturn"     Value="True"/>
-            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8">
-                            <ScrollViewer x:Name="PART_ContentHost"
-                                          Padding="{TemplateBinding Padding}"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsFocused" Value="True">
-                                <Setter Property="BorderBrush" Value="#4F8EF7"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
+        <!-- ── Clear Button (subtle) ── -->
+        <Style x:Key="ClearBtn" TargetType="Button" BasedOn="{StaticResource PrimaryBtn}">
+            <Setter Property="Background" Value="#252848"/>
+            <Setter Property="Foreground" Value="#7A7FAA"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#2E335A"/>
+                    <Setter Property="Foreground" Value="#B0B5DD"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
 
-        <!-- ===== DATAGRID STYLE ===== -->
+        <!-- ── Section header ── -->
+        <Style x:Key="SectionHeader" TargetType="TextBlock">
+            <Setter Property="Foreground"  Value="#E0E3FF"/>
+            <Setter Property="FontSize"    Value="12"/>
+            <Setter Property="FontWeight"  Value="Bold"/>
+            <Setter Property="Margin"      Value="0,0,0,12"/>
+        </Style>
+
+        <!-- ── DataGrid ── -->
         <Style TargetType="DataGrid">
-            <Setter Property="Background"            Value="#242740"/>
-            <Setter Property="Foreground"            Value="#E8EAF6"/>
-            <Setter Property="BorderThickness"       Value="0"/>
-            <Setter Property="GridLinesVisibility"   Value="Horizontal"/>
-            <Setter Property="HorizontalGridLinesBrush" Value="#2E3252"/>
-            <Setter Property="RowBackground"         Value="#242740"/>
-            <Setter Property="AlternatingRowBackground" Value="#2A2E50"/>
-            <Setter Property="ColumnHeaderHeight"    Value="40"/>
-            <Setter Property="RowHeight"             Value="36"/>
-            <Setter Property="FontSize"              Value="13"/>
-            <Setter Property="SelectionMode"         Value="Single"/>
-            <Setter Property="CanUserAddRows"        Value="False"/>
-            <Setter Property="IsReadOnly"            Value="True"/>
-            <Setter Property="AutoGenerateColumns"   Value="True"/>
+            <Setter Property="Background"              Value="#161936"/>
+            <Setter Property="Foreground"              Value="#D0D4F0"/>
+            <Setter Property="BorderThickness"         Value="0"/>
+            <Setter Property="GridLinesVisibility"     Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#1E2142"/>
+            <Setter Property="RowBackground"           Value="#161936"/>
+            <Setter Property="AlternatingRowBackground" Value="#1B1F40"/>
+            <Setter Property="ColumnHeaderHeight"      Value="38"/>
+            <Setter Property="RowHeight"               Value="34"/>
+            <Setter Property="FontSize"                Value="13"/>
+            <Setter Property="SelectionMode"           Value="Single"/>
+            <Setter Property="CanUserAddRows"          Value="False"/>
+            <Setter Property="IsReadOnly"              Value="True"/>
+            <Setter Property="AutoGenerateColumns"     Value="True"/>
+            <Setter Property="HeadersVisibility"       Value="Column"/>
         </Style>
 
         <Style TargetType="DataGridColumnHeader">
-            <Setter Property="Background"   Value="#2E3252"/>
-            <Setter Property="Foreground"   Value="#4F8EF7"/>
-            <Setter Property="FontWeight"   Value="Bold"/>
-            <Setter Property="FontSize"     Value="12"/>
-            <Setter Property="Padding"      Value="12,0"/>
+            <Setter Property="Background"      Value="#1E2142"/>
+            <Setter Property="Foreground"      Value="#4F8EF7"/>
+            <Setter Property="FontWeight"      Value="Bold"/>
+            <Setter Property="FontSize"        Value="12"/>
+            <Setter Property="Padding"         Value="12,0"/>
             <Setter Property="BorderThickness" Value="0,0,1,0"/>
-            <Setter Property="BorderBrush"  Value="#3A3F6B"/>
+            <Setter Property="BorderBrush"     Value="#2E3260"/>
         </Style>
 
         <Style TargetType="DataGridRow">
             <Style.Triggers>
-                <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="#3A4A80"/>
+                <Trigger Property="IsSelected"   Value="True">
+                    <Setter Property="Background" Value="#2C3470"/>
                 </Trigger>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#323660"/>
+                <Trigger Property="IsMouseOver"  Value="True">
+                    <Setter Property="Background" Value="#222548"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
@@ -141,204 +213,374 @@
         <Style TargetType="DataGridCell">
             <Setter Property="Padding"          Value="12,0"/>
             <Setter Property="BorderThickness"  Value="0"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
+
+        <!-- Scrollbar thin style -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width"      Value="6"/>
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
     </Window.Resources>
 
+    <!-- ═══════  ROOT LAYOUT  ═══════ -->
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>   <!-- Header -->
-            <RowDefinition Height="Auto"/>   <!-- Status Bar -->
-            <RowDefinition Height="Auto"/>   <!-- Query Panel -->
-            <RowDefinition Height="*"/>      <!-- Data Grid -->
-            <RowDefinition Height="Auto"/>   <!-- Footer -->
+            <RowDefinition Height="56"/>    <!-- Top bar -->
+            <RowDefinition Height="*"/>     <!-- Main content -->
+            <RowDefinition Height="32"/>    <!-- Status bar -->
         </Grid.RowDefinitions>
 
-        <!-- ═══════════════════  HEADER  ═══════════════════ -->
-        <Border Grid.Row="0" Background="#242740" Padding="24,18">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
+        <!-- ══════════════════════  TOP BAR  ══════════════════════ -->
+        <Border Grid.Row="0" Background="#1A1D3E">
+            <Grid Margin="20,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <!-- Logo accent -->
-                    <Border Width="6" Height="38" CornerRadius="3"
-                            Background="#4F8EF7" Margin="0,0,14,0"/>
-                    <StackPanel>
-                        <TextBlock Text="ETASKPRO UAE"
-                                   Foreground="#4F8EF7"
-                                   FontSize="10"
-                                   FontWeight="Bold"/>
-                        <TextBlock Text="Database Viewer"
-                                   Foreground="#E8EAF6"
-                                   FontSize="22"
-                                   FontWeight="Bold"/>
-                    </StackPanel>
+                    <Border Width="5" Height="30" CornerRadius="3"
+                            Background="#4F8EF7" Margin="0,0,12,0"/>
+                    <TextBlock Text="SQL"
+                               Foreground="#4F8EF7"
+                               FontSize="18"
+                               FontWeight="Black"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text=" Database Viewer"
+                               Foreground="#E0E3FF"
+                               FontSize="18"
+                               FontWeight="Light"
+                               VerticalAlignment="Center"/>
                 </StackPanel>
 
-                <!-- Connection indicator -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal"
+                <!-- Connection badge -->
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
                             VerticalAlignment="Center">
-                    <Ellipse x:Name="ConnectionDot"
-                             Width="10" Height="10"
-                             Fill="#8B90B8"
-                             Margin="0,0,8,0"/>
-                    <TextBlock x:Name="ConnectionLabel"
-                               Text="Not Connected"
-                               Foreground="#8B90B8"
-                               FontSize="13"
-                               VerticalAlignment="Center"/>
-                    <Button x:Name="TestConnectionBtn"
-                            Content="Test Connection"
-                            Style="{StaticResource PrimaryButton}"
-                            Margin="16,0,0,0"
-                            Click="TestConnectionBtn_Click"/>
-                </StackPanel>
-            </Grid>
-        </Border>
-
-        <!-- ═══════════════════  STATUS BAR  ═══════════════════ -->
-        <Border Grid.Row="1"
-                Background="#1E2138"
-                Padding="24,6">
-            <TextBlock x:Name="StatusLabel"
-                       Text="Ready. Enter a SQL query below and click Execute."
-                       Foreground="#8B90B8"
-                       FontSize="12"/>
-        </Border>
-
-        <!-- ═══════════════════  QUERY PANEL  ═══════════════════ -->
-        <Border Grid.Row="2"
-                Background="#242740"
-                BorderBrush="#3A3F6B"
-                BorderThickness="0,0,0,1"
-                Padding="24,16">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-
-                <TextBlock Text="SQL QUERY"
-                           Foreground="#8B90B8"
-                           FontSize="10"
-                           FontWeight="Bold"
-                           Margin="0,0,0,8"/>
-
-                <Grid Grid.Row="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-
-                    <TextBox x:Name="QueryTextBox"
-                             Style="{StaticResource SqlInput}"
-                             Height="72"
-                             VerticalContentAlignment="Top"
-                             Text="SELECT TOP 100 * FROM "
-                             KeyDown="QueryTextBox_KeyDown"/>
-
-                    <StackPanel Grid.Column="1"
-                                Orientation="Vertical"
-                                Margin="12,0,0,0"
-                                VerticalAlignment="Center">
-                        <Button x:Name="ExecuteBtn"
-                                Content="▶  Execute"
-                                Style="{StaticResource PrimaryButton}"
-                                MinWidth="120"
-                                Click="ExecuteBtn_Click"/>
-                        <Button x:Name="ClearBtn"
-                                Content="✕  Clear"
-                                Style="{StaticResource DangerButton}"
-                                MinWidth="120"
-                                Margin="0,8,0,0"
-                                Click="ClearBtn_Click"/>
-                    </StackPanel>
-                </Grid>
-            </Grid>
-        </Border>
-
-        <!-- ═══════════════════  DATA GRID  ═══════════════════ -->
-        <Border Grid.Row="3" Padding="24,16">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <Grid Margin="0,0,0,10">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text="RESULTS"
-                               Foreground="#8B90B8"
-                               FontSize="10"
-                               FontWeight="Bold"
-                               VerticalAlignment="Center"/>
-                    <TextBlock x:Name="RowCountLabel"
-                               Grid.Column="1"
-                               Text="0 rows"
-                               Foreground="#43D98C"
+                    <Ellipse x:Name="ConnDot"
+                             Width="9" Height="9"
+                             Fill="#555A80"
+                             Margin="0,0,7,0"/>
+                    <TextBlock x:Name="ConnLabel"
+                               Text="Not connected"
+                               Foreground="#555A80"
                                FontSize="12"
                                VerticalAlignment="Center"/>
-                </Grid>
-
-                <!-- Loading Overlay -->
-                <Grid Grid.Row="1">
-                    <Border Background="#242740" CornerRadius="10"
-                            BorderBrush="#3A3F6B" BorderThickness="1">
-                        <DataGrid x:Name="ResultsGrid"
-                                  Margin="0"/>
-                    </Border>
-
-                    <!-- Loading spinner overlay -->
-                    <Border x:Name="LoadingOverlay"
-                            Background="#CC1A1D2E"
-                            CornerRadius="10"
-                            Visibility="Collapsed">
-                        <StackPanel HorizontalAlignment="Center"
-                                    VerticalAlignment="Center">
-                            <TextBlock Text="⟳"
-                                       Foreground="#4F8EF7"
-                                       FontSize="40"
-                                       HorizontalAlignment="Center">
-                                <TextBlock.RenderTransform>
-                                    <RotateTransform x:Name="SpinnerRotate" Angle="0" CenterX="20" CenterY="20"/>
-                                </TextBlock.RenderTransform>
-                                <TextBlock.Triggers>
-                                    <EventTrigger RoutedEvent="Loaded">
-                                        <BeginStoryboard>
-                                            <Storyboard RepeatBehavior="Forever">
-                                                <DoubleAnimation Storyboard.TargetName="SpinnerRotate"
-                                                                 Storyboard.TargetProperty="Angle"
-                                                                 From="0" To="360"
-                                                                 Duration="0:0:1"/>
-                                            </Storyboard>
-                                        </BeginStoryboard>
-                                    </EventTrigger>
-                                </TextBlock.Triggers>
-                            </TextBlock>
-                            <TextBlock Text="Executing query…"
-                                       Foreground="#8B90B8"
-                                       FontSize="14"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,12,0,0"/>
-                        </StackPanel>
-                    </Border>
-                </Grid>
+                </StackPanel>
             </Grid>
         </Border>
 
-        <!-- ═══════════════════  FOOTER  ═══════════════════ -->
-        <Border Grid.Row="4"
-                Background="#242740"
-                Padding="24,10">
-            <TextBlock Foreground="#4B506E"
-                       FontSize="11"
-                       Text="Tip: Press Ctrl+Enter to execute the query  •  ETaskProUAE  •  Integrated Security"/>
+        <!-- ══════════════════════  MAIN CONTENT  ══════════════════════ -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <!-- Left panel: connection settings -->
+                <ColumnDefinition Width="270" MinWidth="230"/>
+                <ColumnDefinition Width="4"/>
+                <!-- Splitter -->
+                <ColumnDefinition Width="*"/>
+                <!-- Right panel: query + results -->
+            </Grid.ColumnDefinitions>
+
+            <!-- ───  LEFT: CONNECTION PANEL  ─── -->
+            <Border Grid.Column="0"
+                    Background="#1A1D3E"
+                    Padding="18,16">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+
+                        <!-- Section: Server -->
+                        <TextBlock Text="CONNECTION SETTINGS"
+                                   Style="{StaticResource SectionHeader}"
+                                   Foreground="#4F8EF7"/>
+
+                        <TextBlock Text="Server" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="TxtServer"
+                                 Style="{StaticResource FieldBox}"
+                                 Tag="e.g.  .  or  192.168.1.1"/>
+
+                        <TextBlock Text="Database" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="TxtDatabase"
+                                 Style="{StaticResource FieldBox}"
+                                 Tag="e.g. world"/>
+
+                        <!-- Auth mode toggle -->
+                        <TextBlock Text="Authentication" Style="{StaticResource FieldLabel}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                            <RadioButton x:Name="RadioSqlAuth"
+                                         Content="SQL Server Auth"
+                                         IsChecked="True"
+                                         Foreground="#B0B5DD"
+                                         FontSize="12"
+                                         Cursor="Hand"
+                                         Checked="AuthMode_Changed"/>
+                            <RadioButton x:Name="RadioWinAuth"
+                                         Content="Windows Auth"
+                                         Foreground="#B0B5DD"
+                                         FontSize="12"
+                                         Cursor="Hand"
+                                         Margin="14,0,0,0"
+                                         Checked="AuthMode_Changed"/>
+                        </StackPanel>
+
+                        <!-- SQL Auth fields (hidden in Windows Auth) -->
+                        <StackPanel x:Name="SqlAuthPanel">
+                            <TextBlock Text="User ID" Style="{StaticResource FieldLabel}"/>
+                            <TextBox x:Name="TxtUserId"
+                                     Style="{StaticResource FieldBox}"
+                                     Tag="e.g. sa"/>
+
+                            <TextBlock Text="Password" Style="{StaticResource FieldLabel}"/>
+                            <Grid>
+                                <PasswordBox x:Name="PwdBox"
+                                             Style="{StaticResource FieldPwd}"/>
+                                <CheckBox x:Name="ShowPwdCheck"
+                                          Content="Show"
+                                          HorizontalAlignment="Right"
+                                          VerticalAlignment="Center"
+                                          Margin="0,0,8,0"
+                                          Foreground="#555A80"
+                                          FontSize="10"
+                                          Cursor="Hand"
+                                          Checked="ShowPwd_Checked"
+                                          Unchecked="ShowPwd_Unchecked"/>
+                            </Grid>
+                            <!-- Visible plain-text fallback when "Show" is ticked -->
+                            <TextBox x:Name="TxtPwdVisible"
+                                     Style="{StaticResource FieldBox}"
+                                     Visibility="Collapsed"
+                                     Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <!-- Divider -->
+                        <Border Height="1" Background="#232647" Margin="0,16,0,12"/>
+
+                        <!-- Options -->
+                        <TextBlock Text="OPTIONS" Style="{StaticResource SectionHeader}"/>
+
+                        <CheckBox x:Name="ChkMARS"
+                                  Content="Multiple Active Result Sets"
+                                  Style="{StaticResource ToggleCheck}"
+                                  IsChecked="True"/>
+                        <CheckBox x:Name="ChkTrustCert"
+                                  Content="Trust Server Certificate"
+                                  Style="{StaticResource ToggleCheck}"
+                                  IsChecked="True"/>
+                        <CheckBox x:Name="ChkEncrypt"
+                                  Content="Encrypt Connection"
+                                  Style="{StaticResource ToggleCheck}"
+                                  IsChecked="False"/>
+
+                        <!-- Divider -->
+                        <Border Height="1" Background="#232647" Margin="0,16,0,12"/>
+
+                        <!-- Preview connection string -->
+                        <TextBlock Text="CONNECTION STRING PREVIEW"
+                                   Style="{StaticResource SectionHeader}"/>
+                        <Border Background="#12142B" CornerRadius="7"
+                                Padding="10,8" Margin="0,0,0,12">
+                            <TextBlock x:Name="ConnStringPreview"
+                                       Text="—"
+                                       Foreground="#555A80"
+                                       FontFamily="Consolas"
+                                       FontSize="10"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+
+                        <!-- Connect button -->
+                        <Button x:Name="BtnConnect"
+                                Content="⚡  Connect"
+                                Style="{StaticResource PrimaryBtn}"
+                                Click="BtnConnect_Click"
+                                Margin="0,4,0,6"/>
+
+                        <Button x:Name="BtnTestOnly"
+                                Content="Test Only (no query)"
+                                Style="{StaticResource ClearBtn}"
+                                Click="BtnTestOnly_Click"/>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- ─── Splitter ─── -->
+            <GridSplitter Grid.Column="1"
+                          Width="4"
+                          HorizontalAlignment="Stretch"
+                          Background="#12142B"
+                          Cursor="SizeWE"/>
+
+            <!-- ───  RIGHT: QUERY + RESULTS  ─── -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>   <!-- Query bar -->
+                    <RowDefinition Height="*"/>      <!-- Results -->
+                </Grid.RowDefinitions>
+
+                <!-- Query bar -->
+                <Border Grid.Row="0"
+                        Background="#1A1D3E"
+                        BorderBrush="#232647"
+                        BorderThickness="0,0,0,1"
+                        Padding="18,14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="SQL QUERY"
+                                   Foreground="#555A80"
+                                   FontSize="10"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,8"/>
+
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="QueryBox"
+                                     Style="{StaticResource FieldBox}"
+                                     FontFamily="Consolas"
+                                     FontSize="13"
+                                     Height="70"
+                                     AcceptsReturn="True"
+                                     VerticalScrollBarVisibility="Auto"
+                                     VerticalContentAlignment="Top"
+                                     Text="SELECT TOP 100 * FROM "
+                                     KeyDown="QueryBox_KeyDown"/>
+
+                            <StackPanel Grid.Column="1"
+                                        Margin="10,0,0,0"
+                                        VerticalAlignment="Center">
+                                <Button x:Name="BtnExecute"
+                                        Content="▶  Execute"
+                                        Style="{StaticResource ExecBtn}"
+                                        Width="118"
+                                        IsEnabled="False"
+                                        Click="BtnExecute_Click"/>
+                                <Button x:Name="BtnClearQuery"
+                                        Content="✕  Clear"
+                                        Style="{StaticResource ClearBtn}"
+                                        Width="118"
+                                        Margin="0,6,0,0"
+                                        Click="BtnClearQuery_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Results area -->
+                <Grid Grid.Row="1" Margin="18,12,18,12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Results header -->
+                    <Grid Margin="0,0,0,8">
+                        <TextBlock Text="RESULTS"
+                                   Foreground="#555A80"
+                                   FontSize="10"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Right">
+                            <TextBlock x:Name="RowCountLabel"
+                                       Text=""
+                                       Foreground="#2DBD82"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,16,0"/>
+                            <TextBlock x:Name="ColCountLabel"
+                                       Text=""
+                                       Foreground="#7A7FAA"
+                                       FontSize="12"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Grid + overlay container -->
+                    <Grid Grid.Row="1">
+                        <Border Background="#161936" CornerRadius="10"
+                                BorderBrush="#232647" BorderThickness="1"
+                                ClipToBounds="True">
+                            <DataGrid x:Name="ResultsGrid"/>
+                        </Border>
+
+                        <!-- Empty state -->
+                        <Border x:Name="EmptyState"
+                                Background="Transparent"
+                                IsHitTestVisible="False">
+                            <StackPanel HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+                                <TextBlock Text="🗄"
+                                           FontSize="48"
+                                           HorizontalAlignment="Center"
+                                           Opacity="0.2"/>
+                                <TextBlock Text="Connect and run a query to see results"
+                                           Foreground="#333660"
+                                           FontSize="14"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Loading overlay -->
+                        <Border x:Name="LoadingOverlay"
+                                Background="#CC12142B"
+                                CornerRadius="10"
+                                Visibility="Collapsed">
+                            <StackPanel HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+                                <TextBlock x:Name="SpinnerText"
+                                           Text="⟳"
+                                           Foreground="#4F8EF7"
+                                           FontSize="46"
+                                           HorizontalAlignment="Center">
+                                    <TextBlock.RenderTransform>
+                                        <RotateTransform x:Name="SpinnerAngle"
+                                                         CenterX="23" CenterY="23"/>
+                                    </TextBlock.RenderTransform>
+                                    <TextBlock.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <DoubleAnimation
+                                                        Storyboard.TargetName="SpinnerAngle"
+                                                        Storyboard.TargetProperty="Angle"
+                                                        From="0" To="360"
+                                                        Duration="0:0:0.9"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </TextBlock.Triggers>
+                                </TextBlock>
+                                <TextBlock Text="Executing query…"
+                                           Foreground="#7A7FAA"
+                                           FontSize="14"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- ══════════════════════  STATUS BAR  ══════════════════════ -->
+        <Border Grid.Row="2" Background="#111328" Padding="18,0">
+            <Grid>
+                <TextBlock x:Name="StatusLabel"
+                           Text="Enter connection details on the left, then click Connect."
+                           Foreground="#444870"
+                           FontSize="11"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text="Ctrl+Enter — Execute query"
+                           HorizontalAlignment="Right"
+                           Foreground="#2E3260"
+                           FontSize="11"
+                           VerticalAlignment="Center"/>
+            </Grid>
         </Border>
     </Grid>
 </Window>
